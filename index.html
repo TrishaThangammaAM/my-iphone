@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iPhone Catalog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+        }
+        header {
+            background: #000;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .card h2 {
+            margin: 10px 0 5px;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0071e3;
+        }
+        .details {
+            margin-top: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>iPhone Catalog</h1>
+        <p>Explore different iPhone models, their clarity, camera pixels & details</p>
+    </header>
+
+    <section style="padding:20px;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+        <h3>Search & Filters</h3>
+
+        <!-- Search Box -->
+        <input type="text" id="searchBox" placeholder="Search iPhone by name" 
+               style="padding:8px;width:60%;max-width:300px;border-radius:8px;border:1px solid #ccc;">
+
+        <!-- Display Size Filter -->
+        <select id="displayFilter" style="padding:8px;border-radius:8px;border:1px solid #ccc;margin-left:10px;">
+            <option value="any">Display Size</option>
+            <option value="6.1">6.1 inch</option>
+            <option value="6.7">6.7 inch</option>
+        </select>
+
+        <!-- Chip Filter -->
+        <select id="chipFilter" style="padding:8px;border-radius:8px;border:1px solid #ccc;margin-left:10px;">
+            <option value="any">Chip Type</option>
+            <option value="A17 Pro">A17 Pro</option>
+            <option value="A16 Bionic">A16 Bionic</option>
+            <option value="A15 Bionic">A15 Bionic</option>
+        </select>
+
+        <button onclick="applyFilters()" style="margin-left:15px;padding:8px 14px;border-radius:8px;border:none;background:#0071e3;color:white;cursor:pointer;">Apply</button>
+    </section>
+
+    <div class="container">
+        <!-- Example iPhone Card 1 -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/IPhone_15_Pro.png" alt="iPhone 15 Pro" />
+            <h2>iPhone 15 Pro</h2>
+            <p class="price">₹1,34,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1‑inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 48MP main camera</p>
+                <p><strong>Chip:</strong> A17 Pro</p>
+                <p><strong>Clarity:</strong> ProMotion 120Hz, Ceramic Shield</p>
+            </div>
+        </div>
+
+        <!-- Example iPhone Card 2 -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/IPhone_14_Pink.svg" alt="iPhone 14" />
+            <h2>iPhone 14</h2>
+            <p class="price">₹69,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1‑inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 12MP dual camera</p>
+                <p><strong>Chip:</strong> A15 Bionic</p>
+                <p><strong>Clarity:</strong> HDR brightness, Ceramic Shield</p>
+            </div>
+        </div>
+
+        <!-- Example iPhone Card 3 -->
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/IPhone_13_Pro_vector.svg" alt="iPhone 13 Pro" />
+            <h2>iPhone 13 Pro</h2>
+            <p class="price">₹1,19,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1‑inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 12MP triple camera with LiDAR</p>
+                <p><strong>Chip:</strong> A15 Bionic</p>
+                <p><strong>Clarity:</strong> ProMotion, HDR10</p>
+            </div>
+        </div>
+            <!-- iPhone 15 -->
+        <div class="card" data-name="iPhone 15" data-price="79900" data-camera="48" data-display="6.1" data-chip="A16 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/IPhone_15_blue.svg" alt="iPhone 15" />
+            <h2>iPhone 15</h2>
+            <p class="price">₹79,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1-inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 48MP dual camera</p>
+                <p><strong>Chip:</strong> A16 Bionic</p>
+                <p><strong>Clarity:</strong> HDR brightness, Ceramic Shield</p>
+            </div>
+        </div>
+
+        <!-- iPhone 15 Plus -->
+        <div class="card" data-name="iPhone 15 Plus" data-price="89900" data-camera="48" data-display="6.7" data-chip="A16 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/IPhone_15_Plus_Pink.svg" alt="iPhone 15 Plus" />
+            <h2>iPhone 15 Plus</h2>
+            <p class="price">₹89,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.7-inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 48MP dual camera</p>
+                <p><strong>Chip:</strong> A16 Bionic</p>
+                <p><strong>Clarity:</strong> HDR10, Ceramic Shield</p>
+            </div>
+        </div>
+
+        <!-- iPhone SE 2022 -->
+        <div class="card" data-name="iPhone SE 2022" data-price="49900" data-camera="12" data-display="4.7" data-chip="A15 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/IPhone_SE_%282022%29.png" alt="iPhone SE 2022" />
+            <h2>iPhone SE (2022)</h2>
+            <p class="price">₹49,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 4.7-inch Retina HD</p>
+                <p><strong>Camera:</strong> 12MP single camera</p>
+                <p><strong>Chip:</strong> A15 Bionic</p>
+                <p><strong>Clarity:</strong> True Tone, Wide color</p>
+            </div>
+        </div>
+
+        <!-- iPhone 12 -->
+        <div class="card" data-name="iPhone 12" data-price="59900" data-camera="12" data-display="6.1" data-chip="A14 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/IPhone_12_Blue.svg" alt="iPhone 12" />
+            <h2>iPhone 12</h2>
+            <p class="price">₹59,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1-inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 12MP dual camera</p>
+                <p><strong>Chip:</strong> A14 Bionic</p>
+                <p><strong>Clarity:</strong> HDR10, Dolby Vision</p>
+            </div>
+        </div>
+
+            <!-- iPhone 15 Pro Max -->
+        <div class="card" data-name="iPhone 15 Pro Max" data-price="159900" data-camera="48" data-display="6.7" data-chip="A17 Pro">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/IPhone_15_Pro.png" alt="iPhone 15 Pro Max" />
+            <h2>iPhone 15 Pro Max</h2>
+            <p class="price">₹1,59,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.7-inch Super Retina XDR</p>
+                <p><strong>Camera:</strong> 48MP triple camera</p>
+                <p><strong>Chip:</strong> A17 Pro</p>
+                <p><strong>Clarity:</strong> ProMotion 120Hz</p>
+            </div>
+        </div>
+
+        <!-- iPhone 11 -->
+        <div class="card" data-name="iPhone 11" data-price="49900" data-camera="12" data-display="6.1" data-chip="A13 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/IPhone_11_Purple.svg" alt="iPhone 11" />
+            <h2>iPhone 11</h2>
+            <p class="price">₹49,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1-inch Liquid Retina</p>
+                <p><strong>Camera:</strong> 12MP dual camera</p>
+                <p><strong>Chip:</strong> A13 Bionic</p>
+            </div>
+        </div>
+
+        <!-- iPhone XR -->
+        <div class="card" data-name="iPhone XR" data-price="42900" data-camera="12" data-display="6.1" data-chip="A12 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/IPhone_XR_Blue.svg" alt="iPhone XR" />
+            <h2>iPhone XR</h2>
+            <p class="price">₹42,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 6.1-inch Liquid Retina</p>
+                <p><strong>Camera:</strong> 12MP wide</p>
+                <p><strong>Chip:</strong> A12 Bionic</p>
+            </div>
+        </div>
+
+        <!-- iPhone 8 -->
+        <div class="card" data-name="iPhone 8" data-price="39900" data-camera="12" data-display="4.7" data-chip="A11 Bionic">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/IPhone_8_vector.svg" alt="iPhone 8" />
+            <h2>iPhone 8</h2>
+            <p class="price">₹39,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 4.7-inch Retina HD</p>
+                <p><strong>Camera:</strong> 12MP single</p>
+                <p><strong>Chip:</strong> A11 Bionic</p>
+            </div>
+        </div>
+
+        <!-- iPhone 7 -->
+        <div class="card" data-name="iPhone 7" data-price="29900" data-camera="12" data-display="4.7" data-chip="A10 Fusion">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/IPhone_7_Jet_Black.svg" alt="iPhone 7" />
+            <h2>iPhone 7</h2>
+            <p class="price">₹29,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 4.7-inch Retina HD</p>
+                <p><strong>Camera:</strong> 12MP</p>
+                <p><strong>Chip:</strong> A10 Fusion</p>
+            </div>
+        </div>
+
+        <!-- iPhone 6S -->
+        <div class="card" data-name="iPhone 6S" data-price="24900" data-camera="12" data-display="4.7" data-chip="A9">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/IPhone_6s.png" alt="iPhone 6S" />
+            <h2>iPhone 6S</h2>
+            <p class="price">₹24,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 4.7-inch Retina HD</p>
+                <p><strong>Camera:</strong> 12MP</p>
+                <p><strong>Chip:</strong> A9</p>
+            </div>
+        </div>
+
+        <!-- iPhone 6 -->
+        <div class="card" data-name="iPhone 6" data-price="19900" data-camera="8" data-display="4.7" data-chip="A8">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/IPhone_6_silver.png" alt="iPhone 6" />
+            <h2>iPhone 6</h2>
+            <p class="price">₹19,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 4.7-inch Retina HD</p>
+                <p><strong>Camera:</strong> 8MP</p>
+                <p><strong>Chip:</strong> A8</p>
+            </div>
+        </div>
+
+        <!-- iPhone 5S -->
+        <div class="card" data-name="iPhone 5S" data-price="12900" data-camera="8" data-display="4" data-chip="A7">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/IPhone_5s.png" alt="iPhone 5S" />
+            <h2>iPhone 5S</h2>
+            <p class="price">₹12,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 4-inch Retina</p>
+                <p><strong>Camera:</strong> 8MP</p>
+                <p><strong>Chip:</strong> A7</p>
+            </div>
+        </div>
+
+        <!-- iPhone 4S -->
+        <div class="card" data-name="iPhone 4S" data-price="8900" data-camera="8" data-display="3.5" data-chip="A5">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/IPhone_4S_No_shadow.png" alt="iPhone 4S" />
+            <h2>iPhone 4S</h2>
+            <p class="price">₹8,900</p>
+            <div class="details">
+                <p><strong>Display:</strong> 3.5-inch Retina</p>
+                <p><strong>Camera:</strong> 8MP</p>
+                <p><strong>Chip:</strong> A5</p>
+            </div>
+        </div>
+
+        <!-- Original iPhone -->
+        <div class="card" data-name="iPhone 1st Gen" data-price="35000" data-camera="2" data-display="3.5" data-chip="Samsung ARM">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/IPhone_1st_Gen.png" alt="iPhone 1" />
+            <h2>Original iPhone (2007)</h2>
+            <p class="price">₹35,000 (Launch Price)</p>
+            <div class="details">
+                <p><strong>Display:</strong> 3.5-inch</p>
+                <p><strong>Camera:</strong> 2MP</p>
+                <p><strong>Chip:</strong> Samsung ARM</p>
+            </div>
+        </div>
+
+    </div>
+    <footer style="text-align:center;padding:10px;background:#ddd;margin-top:20px;">
+        <p>© 2025 iPhone Catalog</p>
+    </footer>
+<script>
+function applyFilters() {
+    const maxPrice = parseInt(document.getElementById('priceFilter').value) || Infinity;
+    const minCamera = parseInt(document.getElementById('cameraFilter').value) || 0;
+
+    document.querySelectorAll('.card').forEach(card => {
+        const price = parseInt(card.getAttribute('data-price'));
+        const camera = parseInt(card.getAttribute('data-camera'));
+
+        if (price <= maxPrice && camera >= minCamera) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+<script>
+function applyFilters() {
+    const searchText = document.getElementById('searchBox').value.toLowerCase();
+    const displayVal = document.getElementById('displayFilter').value;
+    const chipVal = document.getElementById('chipFilter').value;
+
+    document.querySelectorAll('.card').forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        const display = card.getAttribute('data-display');
+        const chip = card.getAttribute('data-chip');
+
+        const matchesSearch = name.includes(searchText);
+        const matchesDisplay = (displayVal === 'any' || displayVal === display);
+        const matchesChip = (chipVal === 'any' || chipVal === chip);
+
+        if (matchesSearch && matchesDisplay && matchesChip) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+  <!-- Added older iPhone models -->
+  <div class="iphone-card" data-name="iPhone 7" data-price="30000" data-mp="12" data-display="4.7" data-chip="A10">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/IPhone_7_Jet_Black.svg" />
+    <h3>iPhone 7</h3>
+    <p>Price: ₹30,000</p>
+    <p>Camera: 12MP</p>
+    <p>Display: 4.7-inch</p>
+    <p>Chip: A10 Fusion</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 6S" data-price="25000" data-mp="12" data-display="4.7" data-chip="A9">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/IPhone_6s_vector.svg" />
+    <h3>iPhone 6S</h3>
+    <p>Price: ₹25,000</p>
+    <p>Camera: 12MP</p>
+    <p>Display: 4.7-inch</p>
+    <p>Chip: A9</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 6" data-price="20000" data-mp="8" data-display="4.7" data-chip="A8">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/IPhone_6_vector.svg" />
+    <h3>iPhone 6</h3>
+    <p>Price: ₹20,000</p>
+    <p>Camera: 8MP</p>
+    <p>Display: 4.7-inch</p>
+    <p>Chip: A8</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 5S" data-price="15000" data-mp="8" data-display="4.0" data-chip="A7">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/IPhone_5s_vector.svg" />
+    <h3>iPhone 5S</h3>
+    <p>Price: ₹15,000</p>
+    <p>Camera: 8MP</p>
+    <p>Display: 4.0-inch</p>
+    <p>Chip: A7</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 4S" data-price="10000" data-mp="8" data-display="3.5" data-chip="A5">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/IPhone_4S_No_shadow.svg" />
+    <h3>iPhone 4S</h3>
+    <p>Price: ₹10,000</p>
+    <p>Camera: 8MP</p>
+    <p>Display: 3.5-inch</p>
+    <p>Chip: A5</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone (2007)" data-price="5000" data-mp="2" data-display="3.5" data-chip="ARM11">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/IPhone_1st_Gen.svg" />
+    <h3>iPhone (2007)</h3>
+    <p>Price: ₹5,000</p>
+    <p>Camera: 2MP</p>
+    <p>Display: 3.5-inch</p>
+    <p>Chip: ARM11</p>
+  </div>
+
+  <!-- Added Plus Models and Pro/Max Generations -->
+  <div class="iphone-card" data-name="iPhone 7 Plus" data-price="38000" data-mp="12" data-display="5.5" data-chip="A10">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/IPhone_7_Plus_Jet_Black.svg" />
+    <h3>iPhone 7 Plus</h3>
+    <p>Price: ₹38,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 5.5-inch</p>
+    <p>Chip: A10 Fusion</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 6S Plus" data-price="32000" data-mp="12" data-display="5.5" data-chip="A9">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/IPhone_6s_Plus_vector.svg" />
+    <h3>iPhone 6S Plus</h3>
+    <p>Price: ₹32,000</p>
+    <p>Camera: 12MP</p>
+    <p>Display: 5.5-inch</p>
+    <p>Chip: A9</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 6 Plus" data-price="28000" data-mp="8" data-display="5.5" data-chip="A8">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/IPhone_6_Plus_vector.svg" />
+    <h3>iPhone 6 Plus</h3>
+    <p>Price: ₹28,000</p>
+    <p>Camera: 8MP</p>
+    <p>Display: 5.5-inch</p>
+    <p>Chip: A8</p>
+  </div>
+
+  <!-- X / XS / XS Max / 11 Pro / 12 Pro Max / 13 Pro Max / 14 Pro Max -->
+  <div class="iphone-card" data-name="iPhone X" data-price="60000" data-mp="12" data-display="5.8" data-chip="A11">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/IPhone_X_vector.svg" />
+    <h3>iPhone X</h3>
+    <p>Price: ₹60,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 5.8-inch</p>
+    <p>Chip: A11 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone XS" data-price="70000" data-mp="12" data-display="5.8" data-chip="A12">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/IPhone_XS_vector.svg" />
+    <h3>iPhone XS</h3>
+    <p>Price: ₹70,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 5.8-inch</p>
+    <p>Chip: A12 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone XS Max" data-price="80000" data-mp="12" data-display="6.5" data-chip="A12">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/IPhone_XS_Max_vector.svg" />
+    <h3>iPhone XS Max</h3>
+    <p>Price: ₹80,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 6.5-inch</p>
+    <p>Chip: A12 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 11 Pro" data-price="90000" data-mp="12" data-display="5.8" data-chip="A13">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/IPhone_11_Pro_vector.svg" />
+    <h3>iPhone 11 Pro</h3>
+    <p>Price: ₹90,000</p>
+    <p>Camera: Triple 12MP</p>
+    <p>Display: 5.8-inch</p>
+    <p>Chip: A13 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 12 Pro Max" data-price="120000" data-mp="12" data-display="6.7" data-chip="A14">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/IPhone_12_Pro_Max_vector.svg" />
+    <h3>iPhone 12 Pro Max</h3>
+    <p>Price: ₹1,20,000</p>
+    <p>Camera: Triple 12MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A14 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 13 Pro Max" data-price="140000" data-mp="12" data-display="6.7" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/IPhone_13_Pro_Max_vector.svg" />
+    <h3>iPhone 13 Pro Max</h3>
+    <p>Price: ₹1,40,000</p>
+    <p>Camera: Triple 12MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 14 Pro Max" data-price="150000" data-mp="48" data-display="6.7" data-chip="A16">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/IPhone_14_Pro_vector.svg" />
+    <h3>iPhone 14 Pro Max</h3>
+    <p>Price: ₹1,50,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A16 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 14 (non‑Pro) -->
+  <div class="iphone-card" data-name="iPhone 14" data-price="70000" data-mp="12" data-display="6.1" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/IPhone_14_vector.svg" />
+    <h3>iPhone 14</h3>
+    <p>Price: ₹70,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 15 Series -->
+  <div class="iphone-card" data-name="iPhone 15" data-price="80000" data-mp="48" data-display="6.1" data-chip="A16">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/22/IPhone_15_vector.svg" />
+    <h3>iPhone 15</h3>
+    <p>Price: ₹80,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A16 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 15 Plus" data-price="90000" data-mp="48" data-display="6.7" data-chip="A16">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/IPhone_15_Plus_vector.svg" />
+    <h3>iPhone 15 Plus</h3>
+    <p>Price: ₹90,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A16 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 15 Pro" data-price="130000" data-mp="48" data-display="6.1" data-chip="A17">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/IPhone_15_Pro_vector.svg" />
+    <h3>iPhone 15 Pro</h3>
+    <p>Price: ₹1,30,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A17 Pro</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 15 Pro Max" data-price="160000" data-mp="48" data-display="6.7" data-chip="A17">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/IPhone_15_Pro_Max_vector.svg" />
+    <h3>iPhone 15 Pro Max</h3>
+    <p>Price: ₹1,60,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A17 Pro</p>
+  </div>
+
+  <!-- Added Missing Models: XR, 11, 12 Mini, 13 Mini -->
+  <div class="iphone-card" data-name="iPhone XR" data-price="45000" data-mp="12" data-display="6.1" data-chip="A12">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/IPhone_XR_vector.svg" />
+    <h3>iPhone XR</h3>
+    <p>Price: ₹45,000</p>
+    <p>Camera: 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A12 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 11" data-price="50000" data-mp="12" data-display="6.1" data-chip="A13">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/IPhone_11_vector.svg" />
+    <h3>iPhone 11</h3>
+    <p>Price: ₹50,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A13 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 12 Mini" data-price="55000" data-mp="12" data-display="5.4" data-chip="A14">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/IPhone_12_Mini_vector.svg" />
+    <h3>iPhone 12 Mini</h3>
+    <p>Price: ₹55,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 5.4-inch</p>
+    <p>Chip: A14 Bionic</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 13 Mini" data-price="65000" data-mp="12" data-display="5.4" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/IPhone_13_Mini_vector.svg" />
+    <h3>iPhone 13 Mini</h3>
+    <p>Price: ₹65,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 5.4-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 12 -->
+  <div class="iphone-card" data-name="iPhone 12" data-price="60000" data-mp="12" data-display="6.1" data-chip="A14">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/IPhone_12_vector.svg" />
+    <h3>iPhone 12</h3>
+    <p>Price: ₹60,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A14 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 12 Pro -->
+  <div class="iphone-card" data-name="iPhone 12 Pro" data-price="110000" data-mp="12" data-display="6.1" data-chip="A14">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/IPhone_12_Pro_vector.svg" />
+    <h3>iPhone 12 Pro</h3>
+    <p>Price: ₹1,10,000</p>
+    <p>Camera: Triple 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A14 Bionic</p>
+  </div>
+
+  <!-- Added duplicate request iPhone 12 (kept only one to avoid duplicates) -->
+
+  <!-- Added iPhone 13 -->
+  <div class="iphone-card" data-name="iPhone 13" data-price="70000" data-mp="12" data-display="6.1" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/IPhone_13_vector.svg" />
+    <h3>iPhone 13</h3>
+    <p>Price: ₹70,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 14 Plus -->
+  <div class="iphone-card" data-name="iPhone 14 Plus" data-price="85000" data-mp="12" data-display="6.7" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/IPhone_14_Plus_vector.svg" />
+    <h3>iPhone 14 Plus</h3>
+    <p>Price: ₹85,000</p>
+    <p>Camera: Dual 12MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 13 Pro -->
+  <div class="iphone-card" data-name="iPhone 13 Pro" data-price="120000" data-mp="12" data-display="6.1" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/IPhone_13_Pro_vector.svg" />
+    <h3>iPhone 13 Pro</h3>
+    <p>Price: ₹1,20,000</p>
+    <p>Camera: Triple 12MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 13 Pro Max -->
+  <div class="iphone-card" data-name="iPhone 13 Pro Max" data-price="140000" data-mp="12" data-display="6.7" data-chip="A15">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/IPhone_13_Pro_Max_vector.svg" />
+    <h3>iPhone 13 Pro Max</h3>
+    <p>Price: ₹1,40,000</p>
+    <p>Camera: Triple 12MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A15 Bionic</p>
+  </div>
+
+  <!-- Added iPhone 16 Series -->
+  <div class="iphone-card" data-name="iPhone 16" data-price="90000" data-mp="48" data-display="6.1" data-chip="A17">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/IPhone_15_vector.svg" />
+    <h3>iPhone 16</h3>
+    <p>Price: ₹90,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A17</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 16 Pro" data-price="140000" data-mp="48" data-display="6.1" data-chip="A18">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/IPhone_15_Pro_vector.svg" />
+    <h3>iPhone 16 Pro</h3>
+    <p>Price: ₹1,40,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A18 Pro</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 16 Pro Max" data-price="170000" data-mp="48" data-display="6.7" data-chip="A18">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/IPhone_15_Pro_Max_vector.svg" />
+    <h3>iPhone 16 Pro Max</h3>
+    <p>Price: ₹1,70,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A18 Pro</p>
+  </div>
+
+  <!-- Added iPhone 17 Series -->
+  <div class="iphone-card" data-name="iPhone 17" data-price="100000" data-mp="48" data-display="6.1" data-chip="A19">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/IPhone_15_vector.svg" />
+    <h3>iPhone 17</h3>
+    <p>Price: ₹1,00,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A19</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 17 Pro" data-price="150000" data-mp="48" data-display="6.1" data-chip="A19">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/IPhone_15_Pro_vector.svg" />
+    <h3>iPhone 17 Pro</h3>
+    <p>Price: ₹1,50,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.1-inch</p>
+    <p>Chip: A19 Pro</p>
+  </div>
+
+  <div class="iphone-card" data-name="iPhone 17 Pro Max" data-price="180000" data-mp="48" data-display="6.7" data-chip="A19">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/IPhone_15_Pro_Max_vector.svg" />
+    <h3>iPhone 17 Pro Max</h3>
+    <p>Price: ₹1,80,000</p>
+    <p>Camera: 48MP</p>
+    <p>Display: 6.7-inch</p>
+    <p>Chip: A19 Pro</p>
+  </div>
+
+</body>
+</html>
